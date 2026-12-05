@@ -11,27 +11,41 @@ module baud_generator (input clk,
     reg [12:0] tx_tick_temp; // 13 bits needed for couting till 5208
     reg [8:0] rx_tick_temp; // 9 bits required for couting till 326
 
-    assign tx_tick = tx_tick_temp;
-    assign rx_tick = rx_tick_temp;
+    reg tx_flag, rx_flag;
+
+    assign tx_tick = tx_flag;
+    assign rx_tick = rx_flag;
 
     always @(posedge clk  or negedge reset) begin
-        if(!reset)
+        if(!reset)begin
             tx_tick_temp <= 13'd0;
-        else if(tx_tick_temp==5207)
+            tx_flag <= 1'b0;
+        end
+        else if(tx_tick_temp==5207)begin
+            tx_flag <= 1'b1;
             tx_tick_temp <= 13'd0;
-        else
+        end
+        else begin
+            tx_flag <= 1'b0;
             tx_tick_temp <= tx_tick_temp+1'b1;
+        end
     end
 
 
     always @(posedge clk or negedge reset)begin
         
-        if(!reset)
+        if(!reset) begin
+            rx_flag <= 1'b0;
             rx_tick_temp <= 9'd0;
-        else if(rx_tick_temp==325)
+        end
+        else if(rx_tick_temp==325) begin
+            rx_flag <= 1'b1;
             rx_tick_temp <= 9'd0;
-        else    
-            rx_tick_temp <= tx_tick_temp+1'b1;
+        end
+        else    begin
+            rx_flag <= 1'b0;
+            rx_tick_temp <= rx_tick_temp+1'b1;
+        end
     end
 
     
