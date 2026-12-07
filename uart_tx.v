@@ -3,7 +3,7 @@ module uart_tx( input clk,
                 input tx_tick,
                 input [7:0] data_in,
                 input tx_start,
-                input rx,
+                //input rx,
                 output tx,
                 output tx_ready);
 
@@ -40,6 +40,7 @@ module uart_tx( input clk,
                         //tx_temp <= 1'b0;
                         index <= 3'd0;
                         tx_ready_temp <= 1'b0;
+                        state <= START;
                     end
                     else begin
                         state <= IDLE;
